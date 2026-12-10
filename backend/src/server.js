@@ -1,6 +1,8 @@
 import express, { json } from "express"
 import path from "path"
 import { ENV } from "./config/env.js";
+import { connect } from "http2";
+import { connectDB } from "./config/db.js";
 
 const app = express()
 
@@ -17,4 +19,7 @@ if(ENV.NODE_ENV === "production") {
     });
 }
 
-app.listen(ENV.PORT, () => console.log("server is up and running"))
+app.listen(ENV.PORT, () => {
+    console.log("server is up and running")
+    connectDB();
+})
